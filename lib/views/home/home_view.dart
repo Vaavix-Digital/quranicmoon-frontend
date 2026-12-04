@@ -5,6 +5,7 @@ import '../../controllers/home/home_bloc.dart';
 import '../../controllers/home/home_event.dart';
 import '../../controllers/home/home_state.dart';
 import '../../core/theme/app_theme.dart';
+import '../account/account_view.dart';
 import 'widgets/ayah_of_day_card.dart';
 import 'widgets/continue_reading_card.dart';
 import 'widgets/prayer_summary_card.dart';
@@ -142,8 +143,17 @@ class HomeView extends StatelessWidget {
             ),
             child: BottomNavigationBar(
               currentIndex: home.selectedTabIndex,
-              onTap: (index) =>
-                  context.read<HomeBloc>().add(HomeTabSelected(index)),
+              onTap: (index) {
+                if (index == 4) {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const AccountView(),
+                    ),
+                  );
+                  return;
+                }
+                context.read<HomeBloc>().add(HomeTabSelected(index));
+              },
               type: BottomNavigationBarType.fixed,
               backgroundColor: Colors.white,
               elevation: 0,

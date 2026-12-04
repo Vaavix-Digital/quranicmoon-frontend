@@ -3,9 +3,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:quaranicmoon/app.dart';
+import 'package:quaranicmoon/controllers/account/account_bloc.dart';
 import 'package:quaranicmoon/controllers/auth_onboarding/auth_onboarding_bloc.dart';
 import 'package:quaranicmoon/controllers/home/home_bloc.dart';
 import 'package:quaranicmoon/core/constants/app_constants.dart';
+import 'package:quaranicmoon/views/account/delete_account_view.dart';
 import 'package:quaranicmoon/views/auth_onboarding/check_email_view.dart';
 import 'package:quaranicmoon/views/auth_onboarding/reset_password_view.dart';
 import 'package:quaranicmoon/views/auth_onboarding/session_expired_view.dart';
@@ -182,8 +184,11 @@ void main() {
     WidgetTester tester,
   ) async {
     await tester.pumpWidget(
-      BlocProvider(
-        create: (_) => HomeBloc(),
+      MultiBlocProvider(
+        providers: [
+          BlocProvider(create: (_) => HomeBloc()),
+          BlocProvider(create: (_) => AccountBloc()),
+        ],
         child: const MaterialApp(home: HomeView()),
       ),
     );
@@ -198,5 +203,39 @@ void main() {
     expect(find.text('Prayer'), findsOneWidget);
     expect(find.text('Discover'), findsOneWidget);
     expect(find.text('Me'), findsOneWidget);
+
+    await tester.tap(find.text('Me'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Account'), findsOneWidget);
+    expect(find.text('Edit profile'), findsOneWidget);
+    expect(find.text('Sign-in methods'), findsOneWidget);
+    expect(find.text('Delete account'), findsOneWidget);
+
+    await tester.tap(find.text('Edit profile'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('How others see you'), findsOneWidget);
+    expect(find.text('Change photo'), findsOneWidget);
+    expect(find.text('Display name'), findsOneWidget);
+    expect(find.text('Username'), findsOneWidget);
+    expect(find.text('About you (optional)'), findsOneWidget);
+    expect(find.text('Save'), findsOneWidget);
+  });
+
+  testWidgets('DeleteAccountView renders warning, checklist, and buttons', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: DeleteAccountView()),
+    );
+
+    expect(find.text('Delete account'), findsOneWidget);
+    expect(find.text('This is permanent'), findsOneWidget);
+    expect(find.text('Export my data first'), findsOneWidget);
+    expect(find.text('Recommended'), findsOneWidget);
+    expect(find.text('Type DELETE to confirm'), findsOneWidget);
+    expect(find.text('Delete my account'), findsOneWidget);
+    expect(find.text('Keep my account'), findsOneWidget);
   });
 }

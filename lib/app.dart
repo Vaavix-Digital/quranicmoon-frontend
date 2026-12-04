@@ -1,6 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'controllers/account/account_bloc.dart';
 import 'controllers/ad_choices/ad_choices_bloc.dart';
 import 'controllers/age_gate/age_gate_bloc.dart';
 import 'controllers/auth_onboarding/auth_onboarding_bloc.dart';
@@ -44,6 +45,7 @@ class App extends StatelessWidget {
         BlocProvider(create: (_) => AuthOnboardingBloc()),
         BlocProvider(create: (_) => QuickTourBloc()),
         BlocProvider(create: (_) => HomeBloc()),
+        BlocProvider(create: (_) => AccountBloc()),
       ],
       child: MaterialApp(
         title: AppConstants.appTitle,
